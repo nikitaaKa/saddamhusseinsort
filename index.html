@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>saddam hussein hiding spot</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #000000;
+      --surface: #0a0a0a;
+      --surface-raised: #121212;
+      --text: #f2f2f2;
+      --muted: #7a7a7a;
+      --accent: #ffb000;
+      --accent-dim: #261a00;
+      --saddam: #e62e2e;
+      --line: #242424;
+      --mono: "DM Mono", Consolas, monospace;
+      --sans: "Manrope", "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
+
+    ::selection { background: var(--accent); color: #000000; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shell {
+      width: min(1080px, calc(100% - 48px));
+      margin-inline: auto;
+      border-inline: 1px solid var(--line);
+      padding-inline: 32px;
+    }
+
+    .topbar {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 700 13px var(--mono);
+      letter-spacing: 0.04em;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+    }
+
+    .meta-tag {
+      color: var(--muted);
+      font: 11px var(--mono);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding-block: 48px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-block {
+      margin-bottom: 32px;
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font: 500 11px var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .kicker::before {
+      content: "//";
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 4.5vw, 52px);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    h1 span { color: var(--muted); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding-left: 14px;
+      height: 44px;
+    }
+
+    .control-group label {
+      color: var(--muted);
+      font: 11px var(--mono);
+      text-transform: uppercase;
+      margin-right: 12px;
+    }
+
+    input[type="number"] {
+      width: 72px;
+      height: 100%;
+      background: var(--background);
+      border: none;
+      border-left: 1px solid var(--line);
+      color: var(--accent);
+      font: 500 13px var(--mono);
+      text-align: center;
+      outline: none;
+    }
+
+    input[type="number"]:focus {
+      background: var(--accent-dim);
+    }
+
+    .button {
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 20px;
+      border: 1px solid var(--text);
+      background: var(--text);
+      color: #000000;
+      font: 500 12px var(--mono);
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .12s linear, color .12s linear, border-color .12s linear;
+    }
+
+    .button:hover:not(:disabled) {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #000000;
+    }
+
+    .button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .button-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .button-secondary:hover:not(:disabled) {
+      border-color: var(--text);
+      color: var(--text);
+      background: var(--surface-raised);
+    }
+
+    .status-bar {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: none;
+      color: var(--muted);
+      font: 11px var(--mono);
+    }
+
+    .status-bar .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      margin-right: 8px;
+    }
+
+    .status-bar[data-state="sorting"] .dot {
+      animation: pulse-dot 0.8s steps(2, end) infinite;
+    }
+
+    .status-bar[data-state="done"] .dot {
+      background: var(--saddam);
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+
+    .chart-wrapper {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 40px 24px 0 24px;
+      height: 320px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+    }
+
+    #chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 1px;
+      width: 100%;
+      height: 240px;
+    }
+
+    .bar {
+      background: var(--saddam);
+      flex: 1;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      padding-block: 20px;
+      color: var(--muted);
+      font: 11px var(--mono);
+    }
+
+    @media (max-width: 640px) {
+      .shell { width: calc(100% - 24px); padding-inline: 16px; }
+      .chart-wrapper { padding-inline: 12px; height: 260px; }
+      #chart { height: 190px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="shell topbar">
+    <a class="brand" href="https://nikitaaka.github.io" aria-label="На главную">
+      <span>НИКИТА КАЛАШНИКОВ</span>
+    </a>
+  </header>
+
+  <main class="shell">
+    <div class="header-block">
+      <h1>Saddam hussein sort<br><span>Самая быстрая существующая сортировка (быстрее чем бого сорт)</span></h1>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label for="lenInput">Элементов</label>
+        <input type="number" id="lenInput" value="80" min="15" max="400">
+      </div>
+      <button class="button button-secondary" id="shuffleBtn" onclick="init()">ПЕРЕМЕШАТЬ ↺</button>
+      <button class="button" id="sortBtn" onclick="startSort()">ЗАПУСТИТЬ СОРТИРОВКУ →</button>
+    </div>
+
+    <div class="status-bar" id="statusBar" data-state="ready">
+      <span><span class="dot"></span><span id="statusText">готово к сортировке</span></span>
+      <span id="statusStats">СРАВНЕНИЙ: 0</span>
+    </div>
+
+    <div class="chart-wrapper">
+      <div id="chart"></div>
+    </div>
+  </main>
+
+  <script>
+    const baseProfile = Array.of(
+      1.0, 1.8, 2.3, 2.4, 2.2, 1.6,
+      1.1, 1.1,
+      1.8, 2.3, 2.3, 2.2, 2.1, 2.0, 1.9, 1.8, 1.7, 1.6,
+      1.5, 1.5, 1.4, 1.4, 1.3, 1.3, 1.2, 1.2, 1.1, 1.0,
+      1.0, 1.0, 1.0,
+      2.2, 2.4, 2.3
+    );
+
+    let arr = Array.of();
+    let isSorting = false;
+    let abortController = null;
+    let comparisons = 0;
+
+    const statusBar = document.getElementById('statusBar');
+    const statusText = document.getElementById('statusText');
+    const statusStats = document.getElementById('statusStats');
+
+    function setStatus(state, text) {
+      statusBar.dataset.state = state;
+      statusText.textContent = text;
+    }
+
+    function updateStats() {
+      statusStats.textContent = `N = ${arr.length} · СРАВНЕНИЙ: ${comparisons}`;
+    }
+
+    function generateShape(length) {
+      const result = Array.of();
+      for (let i = 0; i < length; i++) {
+        const pos = (i / (length - 1)) * (baseProfile.length - 1);
+        const low = Math.floor(pos);
+        const high = Math.ceil(pos);
+        const weight = pos - low;
+        const height = baseProfile[low] * (1 - weight) + baseProfile[high] * weight;
+        result.push({ id: i, h: height });
+      }
+      return result;
+    }
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = array[i];
+        array[i] = array[j];
+        array[j] = temp;
+      }
+    }
+
+    function render() {
+      const chart = document.getElementById('chart');
+      chart.style.gap = arr.length > 100 ? '0px' : '1px';
+      const maxH = chart.clientHeight || 240;
+      const scale = maxH / 2.5;
+      chart.innerHTML = arr.map(item => 
+        `<div class="bar" style="height:${item.h * scale}px"></div>`
+      ).join('');
+    }
+
+    function init() {
+      if (abortController) abortController.abort();
+      isSorting = false;
+      comparisons = 0;
+      document.getElementById('sortBtn').disabled = false;
+
+      let len = parseInt(document.getElementById('lenInput').value) || 80;
+      len = Math.max(15, Math.min(20000, len));
+      document.getElementById('lenInput').value = len;
+
+      arr = generateShape(len);
+      shuffleArray(arr);
+      setStatus('ready', 'готово к сортировке');
+      updateStats();
+      render();
+    }
+
+    async function startSort() {
+      if (isSorting) return;
+      isSorting = true;
+      document.getElementById('sortBtn').disabled = true;
+      setStatus('sorting', 'сортируется');
+
+      abortController = new AbortController();
+      const signal = abortController.signal;
+
+      const swapsPerFrame = Math.max(1, Math.floor((arr.length * arr.length) / 350));
+      let swapCount = 0;
+
+      for (let i = 0; i < arr.length; i++) {
+        for (let j = 0; j < arr.length - i - 1; j++) {
+          if (signal.aborted) return;
+          comparisons++;
+
+          if (arr[j].id > arr[j + 1].id) {
+            const temp = arr[j];
+            arr[j] = arr[j + 1];
+            arr[j + 1] = temp;
+            swapCount++;
+
+            if (swapCount >= swapsPerFrame) {
+              swapCount = 0;
+              updateStats();
+              render();
+              await new Promise(r => setTimeout(r, 10));
+            }
+          }
+        }
+      }
+
+      updateStats();
+      render();
+      isSorting = false;
+      document.getElementById('sortBtn').disabled = false;
+      setStatus('done', 'так называемый паттерн рекогнитион');
+    }
+
+    window.addEventListener('resize', render);
+    init();
+  </script>
+</body>
+</html>
